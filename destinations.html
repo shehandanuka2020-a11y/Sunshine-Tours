@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Destinations | Sunshine Tours</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B00',
+                        secondary: '#00A8E8',
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                        accent: '#FFD700',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+</head>
+
+<body class="font-sans text-dark bg-gray-50 antialiased" x-data="{ mobileMenuOpen: false }">
+
+    <!-- Navigation (Solid bg for this page) -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <span class="text-3xl">☀️</span>
+                        <span class="font-bold text-2xl tracking-tighter text-gray-900">Sunshine<span
+                                class="text-primary">Tours</span></span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-gray-600 hover:text-primary transition font-medium">Home</a>
+                    <a href="destinations.html"
+                        class="text-primary font-semibold hover:text-primary transition">Destinations</a>
+                    <a href="booking.html" class="text-gray-600 hover:text-primary transition font-medium">Bookings</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-primary transition font-medium">Contact</a>
+                    <a href="booking.html"
+                        class="bg-primary hover:bg-orange-600 text-white px-6 py-2.5 rounded-full font-semibold transition shadow-lg hover:shadow-orange-500/30">Book
+                        Now</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen"
+                        class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" class="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html"
+                    class="block px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg font-medium">Home</a>
+                <a href="destinations.html"
+                    class="block px-4 py-3 text-primary font-bold bg-orange-50 rounded-lg">Destinations</a>
+                <a href="booking.html"
+                    class="block px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg font-medium">Bookings</a>
+                <a href="contact.html"
+                    class="block px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg font-medium">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="bg-dark pt-32 pb-16 relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=1920"
+                class="w-full h-full object-cover">
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold text-white mb-4">Our Premium Destinations</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">Explore hand-picked locations in Sri Lanka and Europe
+                designed for the ultimate travel experience.</p>
+        </div>
+    </div>
+
+    <!-- Sri Lanka Section -->
+    <section id="srilanka" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-10">
+                <div class="w-16 h-1 bg-primary rounded-full"></div>
+                <h2 class="text-3xl font-bold text-gray-900 uppercase tracking-wide">Sri Lanka</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <div class="space-y-6">
+                    <h3 class="text-4xl font-bold text-gray-900 leading-tight">The Pearl of the Indian Ocean</h3>
+                    <p class="text-gray-600 text-lg leading-relaxed">
+                        Discover the endless beaches, timeless ruins, welcoming people, oodles of elephants, rolling
+                        surf, cheap prices, fun trains, famous tea, and flavorful food.
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary mt-1">✓</span>
+                            <div>
+                                <strong class="text-gray-900 block">Sigiriya</strong>
+                                <span class="text-gray-500">Climb the ancient rock fortress and witness the cloud
+                                    maidens.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary mt-1">✓</span>
+                            <div>
+                                <strong class="text-gray-900 block">Ella</strong>
+                                <span class="text-gray-500">Hiking, waterfalls, and the famous Nine Arch Bridge.</span>
+                            </div>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <span class="text-primary mt-1">✓</span>
+                            <div>
+                                <strong class="text-gray-900 block">Mirissa & Unawatuna</strong>
+                                <span class="text-gray-500">Relax on pristine beaches and go whale watching.</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <a href="booking.html?dest=srilanka"
+                        class="inline-block px-8 py-3 bg-primary text-white font-bold rounded-full shadow-lg hover:bg-orange-600 transition mt-4">Book
+                        Sri Lanka Tour</a>
+                </div>
+                <!-- Image Grid -->
+                <div class="grid grid-cols-2 gap-4">
+                    <img src="https://images.unsplash.com/photo-1546250672-005141dbfea2?q=80&w=400"
+                        class="rounded-2xl shadow-lg w-full h-64 object-cover transform translate-y-8">
+                    <img src="https://images.unsplash.com/photo-1579294247271-9257ac922f30?q=80&w=400"
+                        class="rounded-2xl shadow-lg w-full h-64 object-cover transform -translate-y-8">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Europe Section -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center gap-4 mb-10 justify-end">
+                <h2 class="text-3xl font-bold text-gray-900 uppercase tracking-wide">Europe Highlights</h2>
+                <div class="w-16 h-1 bg-secondary rounded-full"></div>
+            </div>
+
+            <div class="space-y-24">
+                <!-- France -->
+                <div id="france"
+                    class="flex flex-col md:flex-row gap-10 items-center bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl transition">
+                    <div class="md:w-1/2 overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=800" alt="Paris"
+                            class="w-full h-80 object-cover hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="md:w-1/2 space-y-4">
+                        <span class="text-blue-600 font-bold tracking-widest text-sm uppercase">France</span>
+                        <h3 class="text-3xl font-bold text-gray-900">Paris & Beyond</h3>
+                        <p class="text-gray-600">Experience the romance of Paris, the lavender fields of Provence, and
+                            the glamour of the French Riviera.</p>
+                        <a href="booking.html?dest=france"
+                            class="text-primary font-semibold hover:underline inline-flex items-center">Book This Trip
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg></a>
+                    </div>
+                </div>
+
+                <!-- Netherlands -->
+                <div id="netherlands"
+                    class="flex flex-col md:flex-row-reverse gap-10 items-center bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl transition">
+                    <div class="md:w-1/2 overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1512470876302-6e28956ae53d?q=80&w=800"
+                            alt="Amsterdam" class="w-full h-80 object-cover hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="md:w-1/2 space-y-4">
+                        <span class="text-orange-600 font-bold tracking-widest text-sm uppercase">Netherlands</span>
+                        <h3 class="text-3xl font-bold text-gray-900">Amsterdam & Windmills</h3>
+                        <p class="text-gray-600">Cycle through Amsterdam's canals, visit the Keukenhof tulip gardens,
+                            and explore the historic windmills of Zaanse Schans.</p>
+                        <a href="booking.html?dest=netherlands"
+                            class="text-primary font-semibold hover:underline inline-flex items-center">Book This Trip
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg></a>
+                    </div>
+                </div>
+
+                <!-- Germany -->
+                <div id="germany"
+                    class="flex flex-col md:flex-row gap-10 items-center bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl transition">
+                    <div class="md:w-1/2 overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?q=80&w=800" alt="Berlin"
+                            class="w-full h-80 object-cover hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="md:w-1/2 space-y-4">
+                        <span class="text-yellow-600 font-bold tracking-widest text-sm uppercase">Germany</span>
+                        <h3 class="text-3xl font-bold text-gray-900">Berlin & Bavaria</h3>
+                        <p class="text-gray-600">From the vibrant art scene of Berlin to the fairytale castles of
+                            Bavaria and the Black Forest.</p>
+                        <a href="booking.html?dest=germany"
+                            class="text-primary font-semibold hover:underline inline-flex items-center">Book This Trip
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg></a>
+                    </div>
+                </div>
+
+                <!-- Sweden -->
+                <div id="sweden"
+                    class="flex flex-col md:flex-row-reverse gap-10 items-center bg-white p-8 rounded-3xl shadow-sm hover:shadow-xl transition">
+                    <div class="md:w-1/2 overflow-hidden rounded-2xl">
+                        <img src="https://images.unsplash.com/photo-1509356843151-3e7d96241e11?q=80&w=800" alt="Sweden"
+                            class="w-full h-80 object-cover hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="md:w-1/2 space-y-4">
+                        <span class="text-blue-500 font-bold tracking-widest text-sm uppercase">Sweden</span>
+                        <h3 class="text-3xl font-bold text-gray-900">Stockholm & Nature</h3>
+                        <p class="text-gray-600">Explore the archipelago of Stockholm, experience the Northern Lights in
+                            Lapland, and enjoy the Swedish concept of Fika.</p>
+                        <a href="booking.html?dest=sweden"
+                            class="text-primary font-semibold hover:underline inline-flex items-center">Book This Trip
+                            <svg class="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-gray-500 font-medium">All rights reserved Shehan © 2026 Sunshine Tours.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

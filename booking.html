@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Trip | Sunshine Tours</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF6B00',
+                        secondary: '#00A8E8',
+                        dark: '#1e293b',
+                        light: '#f8fafc',
+                    },
+                    fontFamily: {
+                        sans: ['Outfit', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        [x-cloak] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="font-sans text-dark bg-gray-50 flex flex-col min-h-screen" x-data="{ mobileMenuOpen: false }">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex-shrink-0 flex items-center">
+                    <a href="index.html" class="flex items-center gap-2">
+                        <span class="text-3xl">☀️</span>
+                        <span class="font-bold text-2xl tracking-tighter text-gray-900">Sunshine<span
+                                class="text-primary">Tours</span></span>
+                    </a>
+                </div>
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="index.html" class="text-gray-600 hover:text-primary transition font-medium">Home</a>
+                    <a href="destinations.html"
+                        class="text-gray-600 hover:text-primary transition font-medium">Destinations</a>
+                    <a href="booking.html" class="text-primary font-bold hover:text-primary transition">Bookings</a>
+                    <a href="contact.html" class="text-gray-600 hover:text-primary transition font-medium">Contact</a>
+                </div>
+                <div class="md:hidden flex items-center">
+                    <button @click="mobileMenuOpen = !mobileMenuOpen"
+                        class="text-gray-600 hover:text-gray-900 focus:outline-none">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div x-show="mobileMenuOpen" class="md:hidden bg-white border-t border-gray-100 absolute w-full shadow-xl">
+            <div class="px-4 pt-2 pb-6 space-y-2">
+                <a href="index.html" class="block px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">Home</a>
+                <a href="destinations.html"
+                    class="block px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">Destinations</a>
+                <a href="booking.html"
+                    class="block px-4 py-3 text-primary font-bold bg-orange-50 rounded-lg">Bookings</a>
+                <a href="contact.html" class="block px-4 py-3 text-gray-600 hover:bg-gray-50 rounded-lg">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-32 pb-20 px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-gray-900">Start Your Journey</h1>
+                <p class="text-gray-500 mt-2">Book your flights, stay, and transport all in one place.</p>
+            </div>
+
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-100"
+                x-data="{ activeTab: 'flight' }">
+
+                <!-- Tab Headers -->
+                <div class="flex border-b border-gray-100">
+                    <button @click="activeTab = 'flight'"
+                        :class="{ 'bg-primary text-white': activeTab === 'flight', 'text-gray-600 hover:bg-gray-50': activeTab !== 'flight' }"
+                        class="flex-1 py-4 font-bold text-lg transition duration-300 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                        Flights
+                    </button>
+                    <button @click="activeTab = 'hotel'"
+                        :class="{ 'bg-green-500 text-white': activeTab === 'hotel', 'text-gray-600 hover:bg-gray-50': activeTab !== 'hotel' }"
+                        class="flex-1 py-4 font-bold text-lg transition duration-300 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                        </svg>
+                        Accommodation
+                    </button>
+                    <button @click="activeTab = 'transport'"
+                        :class="{ 'bg-blue-500 text-white': activeTab === 'transport', 'text-gray-600 hover:bg-gray-50': activeTab !== 'transport' }"
+                        class="flex-1 py-4 font-bold text-lg transition duration-300 flex items-center justify-center gap-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                            stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
+                        </svg>
+                        Transport
+                    </button>
+                </div>
+
+                <!-- Tab Contents -->
+                <div class="p-8 md:p-12">
+
+                    <!-- Flight Form -->
+                    <div x-show="activeTab === 'flight'" x-transition:enter="transition ease-out duration-300 transform"
+                        x-transition:enter-start="opacity-0 translate-y-4"
+                        x-transition:enter-end="opacity-100 translate-y-0">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Book Your Flight</h2>
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">From</label>
+                                    <input type="text" placeholder="Colombo (CMB)"
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">To</label>
+                                    <select
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                                        <option>Paris (CDG)</option>
+                                        <option>Amsterdam (AMS)</option>
+                                        <option>Berlin (BER)</option>
+                                        <option>Stockholm (ARN)</option>
+                                        <option>Ella (Local)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Departure</label>
+                                    <input type="date"
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Passengers</label>
+                                    <input type="number" min="1" value="1"
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none transition">
+                                </div>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-primary hover:bg-orange-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-orange-500/30 transition transform hover:translate-y-px">
+                                Search Flights
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Accommodation Form -->
+                    <div x-show="activeTab === 'hotel'" x-cloak
+                        x-transition:enter="transition ease-out duration-300 transform"
+                        x-transition:enter-start="opacity-0 translate-y-4"
+                        x-transition:enter-end="opacity-100 translate-y-0">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Find Your Stay</h2>
+                        <form class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Destination</label>
+                                <input type="text" placeholder="City, Hotel, or Place"
+                                    class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition">
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Check-in</label>
+                                    <input type="date"
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Check-out</label>
+                                    <input type="date"
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-green-500 focus:ring-2 focus:ring-green-500/20 outline-none transition">
+                                </div>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-green-500/30 transition transform hover:translate-y-px">
+                                Search Hotels
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Transport Form -->
+                    <div x-show="activeTab === 'transport'" x-cloak
+                        x-transition:enter="transition ease-out duration-300 transform"
+                        x-transition:enter-start="opacity-0 translate-y-4"
+                        x-transition:enter-end="opacity-100 translate-y-0">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">Arrange Transportation</h2>
+                        <form class="space-y-6">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Pickup Location</label>
+                                    <input type="text" placeholder="Airport or Hotel"
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Drop-off
+                                        Location</label>
+                                    <input type="text" placeholder="Destination"
+                                        class="w-full px-4 py-3 rounded-xl bg-gray-50 border border-gray-200 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition">
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Vehicle Type</label>
+                                <div class="grid grid-cols-3 gap-4">
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicle" class="peer sr-only">
+                                        <div
+                                            class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition text-center hover:bg-gray-50">
+                                            <span class="block text-2xl mb-1">🚗</span>
+                                            <span class="text-sm font-semibold">Sedan</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicle" class="peer sr-only">
+                                        <div
+                                            class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition text-center hover:bg-gray-50">
+                                            <span class="block text-2xl mb-1">🚐</span>
+                                            <span class="text-sm font-semibold">Van</span>
+                                        </div>
+                                    </label>
+                                    <label class="cursor-pointer">
+                                        <input type="radio" name="vehicle" class="peer sr-only">
+                                        <div
+                                            class="p-4 rounded-xl border-2 border-gray-200 peer-checked:border-blue-500 peer-checked:bg-blue-50 transition text-center hover:bg-gray-50">
+                                            <span class="block text-2xl mb-1">💎</span>
+                                            <span class="text-sm font-semibold">Luxury</span>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            <button type="submit"
+                                class="w-full bg-blue-500 hover:bg-blue-600 text-white font-bold py-4 rounded-xl shadow-lg shadow-blue-500/30 transition transform hover:translate-y-px">
+                                Book Transport
+                            </button>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-500 font-medium">All rights reserved Shehan © 2026 Sunshine Tours.</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>
